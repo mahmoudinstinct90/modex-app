@@ -8,13 +8,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#101411"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.svg"><title>Modex | ريتاتش الصور</title>
 <style>
 :root{font:16px system-ui,sans-serif;color:#f5f6f0;background:#101411;--panel:#181e19;--line:#333d35;--muted:#b5c1b6;--accent:#d7f49c;--radius:17px}
-*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:24px clamp(16px,4vw,46px) 36px}header,.toolbar,.actions,.labelrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding-bottom:22px;border-bottom:1px solid var(--line)}.wordmark{letter-spacing:.12em;font-size:23px;font-weight:800}.tag{font-size:.8rem;border:1px solid var(--line);border-radius:99px;color:var(--muted);padding:7px 12px}.kicker{color:var(--accent);font-size:.82rem;margin:0 0 .25em}.hero{padding:28px 0 22px}h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.15;margin:.1em 0 .25em}h2{font-size:1.1rem;margin:0 0 10px}p{line-height:1.65;margin:.5em 0;color:var(--muted)}small{line-height:1.5;color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(252px,1fr);gap:14px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(12px,2vw,20px);min-width:0}button,.pick,select{font:inherit;border:1px solid var(--line);border-radius:10px;background:#242e26;color:#f5f6f0;min-height:42px;padding:8px 12px;cursor:pointer}button:disabled,select:disabled{opacity:.48;cursor:default}.primary{background:var(--accent);border-color:var(--accent);color:#19231a;font-weight:750}.pick{display:inline-flex;align-items:center;background:var(--accent);border-color:var(--accent);color:#19231a;font-weight:750}.file-input{position:absolute;opacity:0;width:1px;height:1px}.file-input:focus-visible+.pick,button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #e4ffa8;outline-offset:3px}.drop{border:1px dashed #596c5b;border-radius:14px;text-align:center;padding:17px 10px;margin-bottom:16px}.drop.drag{background:#293c28}.selected{margin-inline-start:auto}textarea{width:100%;font:inherit;background:#101411;color:#f5f6f0;border:1px solid var(--line);border-radius:8px;padding:8px;resize:vertical;min-height:82px}.spaced{margin:10px 0}.brandrow{display:grid;gap:6px}#queue{margin:12px 0 0;padding:0;list-style:none;max-height:340px;overflow:auto;scrollbar-gutter:stable}#queue:empty{display:none}.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.item .name{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.item small{display:block}.item button{min-height:37px;padding:4px 8px;font-size:.86rem}.item .actions{gap:4px}.actions{justify-content:flex-start}progress{width:100%;height:9px;accent-color:var(--accent);margin-top:14px}.sliders{display:grid;gap:12px;margin:14px 0}.sliders label{display:block;font-size:.9rem}.labelrow{justify-content:space-between}.sliders input{margin:6px 0 0;width:100%;accent-color:var(--accent)}.output{display:grid;gap:6px;margin:13px 0}.output select{width:100%}summary{cursor:pointer;color:var(--accent);padding:6px 0}pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 system-ui,sans-serif;color:var(--muted)}.preview{margin-top:14px}.previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}figure{margin:0;min-width:0}figcaption{font-size:.85rem;color:var(--muted);margin:5px 0}.previews img{width:100%;height:clamp(145px,32vw,360px);object-fit:contain;border-radius:11px;background:#0d100e}.preview h2{overflow-wrap:anywhere}input[type=checkbox]{accent-color:var(--accent);inline-size:19px;block-size:19px}.imagebox{overflow:hidden;border-radius:11px;background:#0d100e}.imagebox img{display:block;transform:scale(var(--zoom,1));transform-origin:center;max-width:none}.imagebox img:not([src]){visibility:hidden}.zoom{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:.85rem;margin:10px 0}.zoom input{accent-color:var(--accent);min-width:140px}.item.current{background:#223021}.item.current .name{color:var(--accent)}.preview h2{font-size:1.05rem}footer{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}[hidden]{display:none!important}@media(max-width:710px){.grid{grid-template-columns:1fr}.toolbar{gap:6px}.tag{font-size:.72rem}}
+*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:24px clamp(16px,4vw,46px) 36px}header,.toolbar,.actions,.labelrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding-bottom:22px;border-bottom:1px solid var(--line)}.wordmark{letter-spacing:.12em;font-size:23px;font-weight:800}.tag{font-size:.8rem;border:1px solid var(--line);border-radius:99px;color:var(--muted);padding:7px 12px}.kicker{color:var(--accent);font-size:.82rem;margin:0 0 .25em}.hero{padding:28px 0 22px}h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.15;margin:.1em 0 .25em}h2{font-size:1.1rem;margin:0 0 10px}p{line-height:1.65;margin:.5em 0;color:var(--muted)}small{line-height:1.5;color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(252px,1fr);gap:14px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(12px,2vw,20px);min-width:0}button,.pick,select{font:inherit;border:1px solid var(--line);border-radius:10px;background:#242e26;color:#f5f6f0;min-height:42px;padding:8px 12px;cursor:pointer}button:disabled,select:disabled{opacity:.48;cursor:default}.primary{background:var(--accent);border-color:var(--accent);color:#19231a;font-weight:750}.pick{display:inline-flex;align-items:center;background:var(--accent);border-color:var(--accent);color:#19231a;font-weight:750}.file-input{position:absolute;opacity:0;width:1px;height:1px}.file-input:focus-visible+.pick,button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #e4ffa8;outline-offset:3px}.drop{border:1px dashed #596c5b;border-radius:14px;text-align:center;padding:17px 10px;margin-bottom:16px}.drop.drag{background:#293c28}.selected{margin-inline-start:auto}textarea{width:100%;font:inherit;background:#101411;color:#f5f6f0;border:1px solid var(--line);border-radius:8px;padding:8px;resize:vertical;min-height:82px}.spaced{margin:10px 0}.brandrow{display:grid;gap:6px}#queue{margin:12px 0 0;padding:0;list-style:none;max-height:340px;overflow:auto;scrollbar-gutter:stable}#queue:empty{display:none}.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.item .name{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.item small{display:block}.item button{min-height:37px;padding:4px 8px;font-size:.86rem}.item .actions{gap:4px}.actions{justify-content:flex-start}progress{width:100%;height:9px;accent-color:var(--accent);margin-top:14px}.sliders{display:grid;gap:12px;margin:14px 0}.sliders label{display:block;font-size:.9rem}.labelrow{justify-content:space-between}.sliders input{margin:6px 0 0;width:100%;accent-color:var(--accent)}.output{display:grid;gap:6px;margin:13px 0}.output select{width:100%}summary{cursor:pointer;color:var(--accent);padding:6px 0}pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 system-ui,sans-serif;color:var(--muted)}.preview{margin-top:14px}.previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}figure{margin:0;min-width:0}figcaption{font-size:.85rem;color:var(--muted);margin:5px 0}.previews img{width:100%;height:clamp(145px,32vw,360px);object-fit:contain;border-radius:11px;background:#0d100e}.preview h2{overflow-wrap:anywhere}input[type=checkbox]{accent-color:var(--accent);inline-size:19px;block-size:19px}.imagebox{overflow:hidden;border-radius:11px;background:#0d100e}.imagebox img{display:block;transform:scale(var(--zoom,1));transform-origin:center;max-width:none}.imagebox img:not([src]){visibility:hidden}.zoom{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:.85rem;margin:10px 0}.zoom input{accent-color:var(--accent);min-width:140px}.item.current{background:#223021}.item.current .name{color:var(--accent)}.preview h2{font-size:1.05rem}.fullview{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100dvh;max-height:none;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#101411;color:#f5f6f0;border:0;z-index:100}.fullview[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr);gap:10px}.fullview::backdrop{background:#101411}body.full-open{overflow:hidden}.full-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.full-head h2{margin:0;overflow-wrap:anywhere}.full-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.full-tools button[aria-pressed=true]{background:var(--accent);color:#19231a}.full-tools label{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.full-tools input{width:clamp(85px,24vw,190px);accent-color:var(--accent)}.full-imgbox{background:#090c0a;overflow:auto;border-radius:12px;direction:ltr;overscroll-behavior:contain;min-height:0;min-width:0;touch-action:pan-x pan-y}.full-imgbox img{max-width:none;max-height:none;display:block;margin:auto}.result-button{white-space:nowrap}footer{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}[hidden]{display:none!important}@media(max-width:710px){.grid{grid-template-columns:1fr}.toolbar{gap:6px}.tag{font-size:.72rem}}
 </style>
 </head>
 <body>
 <main>
 <header><b class="wordmark" lang="en" dir="ltr">MODEX</b><span class="tag">مجاني • الصور بتفضل على جهازك</span></header>
-<section class="hero"><p class="kicker">استوديو البورتريه / 02.2</p><h1>ريتاتش طبيعي، دفعة واحدة.</h1><p>جرّب الإعداد على صورة واحدة وقارن قبل وبعد جنب بعض. لما تعجبك النتيجة، طبّق نفس الدرجات على الصور المحددة.</p></section>
+<section class="hero"><p class="kicker">استوديو البورتريه / 02.4</p><h1>ريتاتش طبيعي، دفعة واحدة.</h1><p>جرّب الإعداد على صورة واحدة وقارن قبل وبعد جنب بعض. لما تعجبك النتيجة، طبّق نفس الدرجات على الصور المحددة.</p></section>
 <div class="grid">
 <section class="panel" aria-labelledby="queue-title">
 <h2 id="queue-title">١. دفعة الصور</h2>
@@ -22,7 +22,7 @@
 <div class="toolbar"><button id="all" disabled>تحديد الكل</button><button id="none" disabled>إلغاء التحديد</button><button id="clear" disabled>مسح القائمة</button><small class="selected" id="count">٠ صورة</small></div>
 <ul id="queue"></ul>
 <progress id="progress" max="1" value="0" aria-label="تقدّم المعالجة" hidden></progress>
-<p id="status" role="status" aria-live="polite">ضيف صور عشان تبدأ.</p>
+<p id="share-help" role="status" hidden></p><p id="status" role="status" aria-live="polite">ضيف صور عشان تبدأ.</p>
 </section>
 <aside class="panel" aria-labelledby="preset-title">
 <h2 id="preset-title">٢. إعدادات الريتاتش</h2><div id="model-box" hidden><progress id="model-progress" max="2" value="0" aria-label="تحميل ملفات البورتريه"></progress><p id="model-status" role="status" aria-live="polite"></p></div>
@@ -35,13 +35,14 @@
 <label><span class="labelrow"><span>إضاءة خفيفة للبشرة</span><output id="lightVal"></output></span><input id="light" type="range" min="0" max="100" value="22"></label>
 </div>
 <label class="output" for="format"><small>التصدير بالمقاس الأصلي فقط</small><select id="format"><option value="png">PNG بدون ضغط فاقد</option><option value="jpeg">JPG بحجم أقل (ضغط فاقد)</option></select></label>
-<div class="actions"><button id="try-one" class="primary" disabled>عاين صورة واحدة</button><button id="custom" disabled>طبّق الحالي على المحدد</button><button id="preset" disabled>طبّق إعداد Modex المحفوظ</button><button id="stop" hidden>إيقاف بعد الصورة الحالية</button><button id="zip" disabled>نزّل النتائج كلها ZIP</button></div>
+<div class="actions"><button id="try-one" class="primary" disabled>عاين صورة واحدة</button><button id="custom" disabled>طبّق الحالي على المحدد</button><button id="preset" disabled>طبّق إعداد Modex المحفوظ</button><button id="stop" hidden>إيقاف بعد الصورة الحالية</button><button id="share-all" disabled>Export All · صدّر الكل</button><button id="zip" disabled>نزّل النتائج كلها ZIP</button></div>
 <details><summary>حفظ الإعدادات وملاحظات البورتريه</summary><p>احفظ درجات التأثير على الجهاز من زر «احفظ الإعدادات». تقدر تستورد وتعدّل نص البرومبت المرجعي هنا. التطبيق يطبّق درجات التأثير فوق؛ النص مش بيغيّر النتيجة تلقائيًا ومش بيترفع.</p><textarea id="notes" maxlength="8000" aria-label="ملاحظات البورتريه" placeholder="مثال: خفف لمعة الذراع وحافظ على ملمس البشرة"></textarea><div class="actions spaced"><input id="import-preset" type="file" accept=".json,application/json" hidden><button id="start-import" type="button">استورد إعداد Modex</button><button id="save" type="button">احفظ الإعدادات</button><button id="reset" type="button">استرجع الإعدادات الأصلية</button></div></details>
 </aside>
 </div>
 <section id="preview" class="panel preview" hidden aria-labelledby="preview-title"><h2 id="preview-title">قبل / بعد</h2><p id="preview-help" role="status" aria-live="polite"></p><label class="zoom" for="zoom">تكبير الصورتين <output id="zoomVal">١٠٠٪</output><input type="range" id="zoom" min="100" max="300" step="25" value="100"></label><div class="previews"><figure><figcaption>قبل · الأصل</figcaption><div class="imagebox"><img id="before" alt="الصورة الأصلية"></div></figure><figure><figcaption>بعد · التعديل</figcaption><div class="imagebox"><img id="after" alt="الصورة بعد الريتاتش"></div></figure></div></section>
 <footer><small>الأصل زي ما هو. مفيش تصغير أو تكبير. التطبيق مش بيحفظ نتائجك بعد ما تقفل الصفحة، نزّلها قبل الخروج. PNG يحفظ البكسلات بعد التعديل من غير فقد ضغط، مش بيانات EXIF أو HDR. HEIC حسب دعم المتصفح. راجع النتيجة، خصوصًا مع إضاءة صعبة أو نقط مميزة في الوش.</small></footer>
 </main>
+<dialog id="fullview" class="fullview" aria-labelledby="full-title"><div class="full-head"><h2 id="full-title" dir="auto"></h2><button id="full-close" type="button" autofocus>إغلاق ×</button></div><div class="full-tools"><button id="show-before" type="button" aria-pressed="false">قبل</button><button id="show-after" type="button" aria-pressed="true">بعد</button><label for="full-zoom">تكبير <output id="full-zoom-val">ملء الشاشة</output><input id="full-zoom" type="range" min="100" max="800" value="100" step="25"></label><button id="actual-size" type="button">١:١ بكسل</button><button id="full-photos" type="button">حفظ في الصور</button><button id="full-export" type="button">Export</button><small id="full-share-help" role="status"></small></div><div id="full-imgbox" class="full-imgbox"><img id="full-image" alt=""></div></dialog>
 <script type="module">
 
 import { FilesetResolver, FaceLandmarker, ImageSegmenter } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.32/vision_bundle.mjs';
@@ -203,14 +204,14 @@ const say=s=>{$('status').textContent=s};
 const clamp=(x,l=0,h=1)=>Math.min(h,Math.max(l,x));
 function statusRow(x){
   x.statusNode.textContent=x.error || (x.blob?'جاهزة للتنزيل':'في الانتظار');
-  x.dl.disabled=!x.blob||busy; x.view.disabled=busy; x.row.classList.toggle('current',x===active); x.check.disabled=busy;
+  x.dl.disabled=!x.blob||busy;x.photos.hidden=!x.blob;x.photos.disabled=busy; x.view.disabled=busy;x.result.hidden=!x.blob;x.result.disabled=busy; x.row.classList.toggle('current',x===active); x.check.disabled=busy;
 }
 function sync(){
   const count=entries.reduce((n,x)=>n+Number(x.check.checked),0);
   $('count').textContent=`${number(count)} محددة / ${number(entries.length)}`;
   for(const id of ['preset','custom']) $(id).disabled=busy||!count;
   for(const id of ['all','none','clear']) $(id).disabled=busy||!entries.length;
-  $('try-one').disabled=busy||!entries.length; $('zip').disabled=busy||!entries.some(x=>x.blob); $('files').disabled=busy;
+  $('try-one').disabled=busy||!entries.length; $('zip').disabled=busy||!entries.some(x=>x.blob);$('share-all').disabled=$('zip').disabled; $('files').disabled=busy;
   $('stop').hidden=!busy; $('stop').disabled=stop;
   controls.concat('format').forEach(id=>$(id).disabled=busy);
   entries.forEach(statusRow);
@@ -229,8 +230,8 @@ function add(files){
     const check=document.createElement('input');check.type='checkbox';check.checked=true;check.setAttribute('aria-label',`تحديد ${file.name}`);check.addEventListener('change',sync);
     const info=document.createElement('div'), name=document.createElement('bdi'), statusNode=document.createElement('small');name.className='name';name.textContent=file.name;info.append(name,statusNode);
     const x={file,id,row:li,name:fileName(file,id),check,statusNode,blob:null,error:null};
-    x.view=button('عاين',()=>choosePreview(x,true));x.dl=button('تنزيل',()=>download(x.blob,x.name+x.ext));
-    const actions=document.createElement('div');actions.className='actions';actions.append(x.view,x.dl);li.append(check,info,actions);group.append(li);entries.push(x);added++;
+    x.view=button('عاين',()=>choosePreview(x,true));x.dl=button('Export',()=>shareResults([x],'files'));x.photos=button('حفظ في الصور',()=>shareResults([x],'photos'));x.photos.hidden=true;
+    const actions=document.createElement('div');actions.className='actions';actions.append(x.view,x.photos,x.dl);x.result=button('افتح النتيجة',()=>openFull(x));x.result.className='result-button';x.result.hidden=true;actions.prepend(x.result);li.append(check,info,actions);group.append(li);entries.push(x);added++;
   }
   $('queue').append(group);sync();if(added&&!modelsReady)loadModels().catch(()=>{}); say(`اتضافت ${number(added)} صورة.${skipped?` اتخطّى ${number(skipped)} ملف مش صورة.`:''}`);
 }
@@ -239,6 +240,34 @@ for(const event of ['dragenter','dragover','dragleave','drop']) $('drop').addEve
   e.preventDefault(); $('drop').classList.toggle('drag',!busy&&['dragenter','dragover'].includes(event)); if(event==='drop'&&!busy)add(e.dataTransfer.files);
 });
 $('all').onclick=()=>{entries.forEach(x=>x.check.checked=true);sync()};$('none').onclick=()=>{entries.forEach(x=>x.check.checked=false);sync()};
+const full=$('fullview');let fullItem=null,fullURLs=[],fullSide='after',actual=false;
+function fullSize(){
+  if(!fullItem)return;
+  const img=$('full-image'),box=$('full-imgbox');if(!img.naturalWidth||!box.clientWidth||!box.clientHeight)return;
+  const fit=Math.min(1,box.clientWidth/img.naturalWidth,box.clientHeight/img.naturalHeight);
+  const ratio=actual?1:fit*Number($('full-zoom').value)/100;
+  img.style.width=Math.max(1,Math.round(img.naturalWidth*ratio))+'px';img.style.height=Math.max(1,Math.round(img.naturalHeight*ratio))+'px';
+  if(actual){$('full-zoom-val').textContent='عرض ١:١';}else{$('full-zoom-val').textContent=Number($('full-zoom').value)===100?'ملء الشاشة':`${number($('full-zoom').value)}٪`;}
+  requestAnimationFrame(()=>{box.scrollLeft=Math.max(0,(box.scrollWidth-box.clientWidth)/2);box.scrollTop=Math.max(0,(box.scrollHeight-box.clientHeight)/2)});
+}
+function fullShow(side){
+  if(!fullItem)return;fullSide=side;const img=$('full-image'),url=fullURLs[side==='after'?1:0];
+  if(img.getAttribute('src')!==url)img.src=url;
+  img.alt=side==='after'?'بعد التعديل':'الصورة الأصلية';
+  $('show-before').setAttribute('aria-pressed',String(side==='before'));$('show-after').setAttribute('aria-pressed',String(side==='after'));
+  if(img.complete)fullSize();
+}
+function openFull(x){
+  if(!x.blob||full.open)return;
+  fullItem=x;fullURLs=[URL.createObjectURL(x.file),URL.createObjectURL(x.blob)];$('full-title').textContent=x.file.name;$('full-zoom').value=100;actual=false;$('full-share-help').textContent='';
+  document.body.classList.add('full-open');full.showModal();fullShow('after');
+}
+function cleanupFull(){document.body.classList.remove('full-open');$('full-image').removeAttribute('src');fullURLs.forEach(u=>URL.revokeObjectURL(u));fullURLs=[];fullItem=null;}
+$('full-close').onclick=()=>{cleanupFull();full.close();};
+full.addEventListener('close',()=>{if(!full.open)cleanupFull()});
+$('full-photos').onclick=()=>shareResults([fullItem],'photos');$('full-export').onclick=()=>shareResults([fullItem],'files');
+$('full-image').onload=fullSize;$('show-before').onclick=()=>fullShow('before');$('show-after').onclick=()=>fullShow('after');
+$('full-zoom').oninput=()=>{actual=false;fullSize()};$('actual-size').onclick=()=>{actual=true;fullSize()};window.addEventListener('resize',()=>{if(full.open)fullSize()});
 let viewUrls=[], reviewId=0, reviewTimer, reviewing=false, pendingReview=false, mode=null;
 function resetPreview(){clearTimeout(reviewTimer);reviewId++;pendingReview=false;$('preview').hidden=true;$('before').removeAttribute('src');$('after').removeAttribute('src');viewUrls.forEach(u=>URL.revokeObjectURL(u));viewUrls=[];active=null;mode=null;}
 function resultView(x){
@@ -273,6 +302,20 @@ async function updateReview(){
   }finally{reviewing=false;if(pendingReview&&!busy)updateReview();}
 }
 $('try-one').onclick=()=>choosePreview(active||entries.find(x=>x.check.checked)||entries[0],true);
+function shareMessage(text){const help=full.open?$('full-share-help'):$('share-help');help.hidden=!text;help.textContent=text;}
+function shareResults(results,target){
+  const list=results.filter(x=>x?.blob);if(!list.length)return;
+  const files=list.map(x=>new File([x.blob],x.name+x.ext,{type:x.blob.type}));
+  let supported=false;try{supported=!!navigator.share&&!!navigator.canShare?.({files});}catch{}
+  if(supported){
+    shareMessage(target==='photos'?'من المشاركة اختار «حفظ الصورة» أو «حفظ الصور».':target==='files'?'من المشاركة اختار «حفظ في الملفات».':'من المشاركة اختار «حفظ الصور» أو «حفظ في الملفات».');
+    // Keep this directly in the click callstack for Safari's user-activation requirement.
+    navigator.share({files}).catch(e=>{if(e.name==='AbortError')return;shareMessage(list.length===1?'المشاركة ما تمتّش. تقدر تصدّر للصورة كملف أو تفتح النتيجة وتحاول من Safari.':'الجهاز مقدرش يشارك الدفعة كلها مرة واحدة. صدّر الصور واحدة واحدة أو استخدم ZIP.');});return;
+  }
+  if(target==='files'&&list.length===1){download(list[0].blob,list[0].name+list[0].ext);shareMessage('بدأ تنزيل الملف. هتلاقيه في التنزيلات أو تطبيق الملفات.');return;}
+  shareMessage(target==='photos'?'المتصفح هنا مش بيسمح بحفظ الصور من المشاركة. افتح التطبيق في Safari أو استخدم Export.':'المتصفح هنا مش بيسمح بمشاركة الدفعة كلها. جرّب Safari أو التصدير الفردي أو ZIP.');
+}
+$('share-all').onclick=()=>shareResults(entries,'all');
 function download(blob,name){if(!blob)return; const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
 $('start-import').onclick=()=>$('import-preset').click();
 $('import-preset').onchange=async()=>{try{const file=$('import-preset').files[0];if(!file)return;if(file.size>32768)throw new Error();const x=JSON.parse(await file.text());if(x.version!==1||typeof x.notes!=='string'||x.notes.length>8000||!controls.every(id=>Number.isFinite(x.values?.[id])&&x.values[id]>=0&&x.values[id]<=100))throw new Error();$('notes').value=x.notes;controls.forEach(id=>$(id).value=x.values[id]);$('format').value=x.format==='jpeg'?'jpeg':'png';writeValues();$('save').click();}catch{say('الملف ده مش إعداد Modex صالح.')}finally{$('import-preset').value=''}};
