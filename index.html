@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://huggingface.co https://cdn-lfs.huggingface.co https://*.hf.co; img-src 'self' blob: data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#101411"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.svg"><title>Modex | ريتاتش الصور</title>
+<style>
+:root{font:16px system-ui,sans-serif;color:#f5f6f0;background:#101411;--panel:#181e19;--line:#333d35;--muted:#b5c1b6;--accent:#d7f49c;--radius:17px}
+*{box-sizing:border-box}body{margin:0}main{max-width:1180px;margin:auto;padding:24px clamp(16px,4vw,46px) 36px}header,.toolbar,.actions,.labelrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding-bottom:22px;border-bottom:1px solid var(--line)}.wordmark{letter-spacing:.12em;font-size:23px;font-weight:800}.tag{font-size:.8rem;border:1px solid var(--line);border-radius:99px;color:var(--muted);padding:7px 12px}.kicker{color:var(--accent);font-size:.82rem;margin:0 0 .25em}.hero{padding:28px 0 22px}h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.15;margin:.1em 0 .25em}h2{font-size:1.1rem;margin:0 0 10px}p{line-height:1.65;margin:.5em 0;color:var(--muted)}small{line-height:1.5;color:var(--muted)}.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(252px,1fr);gap:14px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(12px,2vw,20px);min-width:0}button,.pick,select{font:inherit;border:1px solid var(--line);border-radius:10px;background:#242e26;color:#f5f6f0;min-height:42px;padding:8px 12px;cursor:pointer}button:disabled,select:disabled{opacity:.48;cursor:default}.primary{background:var(--accent);border-color:var(--accent);color:#19231a;font-weight:750}.pick{display:inline-flex;align-items:center;background:var(--accent);border-color:var(--accent);color:#19231a;font-weight:750}.file-input{position:absolute;opacity:0;width:1px;height:1px}.file-input:focus-visible+.pick,button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #e4ffa8;outline-offset:3px}.drop{border:1px dashed #596c5b;border-radius:14px;text-align:center;padding:17px 10px;margin-bottom:16px}.drop.drag{background:#293c28}.selected{margin-inline-start:auto}textarea{width:100%;font:inherit;background:#101411;color:#f5f6f0;border:1px solid var(--line);border-radius:8px;padding:8px;resize:vertical;min-height:82px}.spaced{margin:10px 0}.brandrow{display:grid;gap:6px}#queue{margin:12px 0 0;padding:0;list-style:none;max-height:340px;overflow:auto;scrollbar-gutter:stable}#queue:empty{display:none}.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.item .name{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.item small{display:block}.item button{min-height:37px;padding:4px 8px;font-size:.86rem}.item .actions{gap:4px}.actions{justify-content:flex-start}progress{width:100%;height:9px;accent-color:var(--accent);margin-top:14px}.sliders{display:grid;gap:12px;margin:14px 0}.sliders label{display:block;font-size:.9rem}.labelrow{justify-content:space-between}.sliders input{margin:6px 0 0;width:100%;accent-color:var(--accent)}.output{display:grid;gap:6px;margin:13px 0}.output select{width:100%}summary{cursor:pointer;color:var(--accent);padding:6px 0}pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 system-ui,sans-serif;color:var(--muted)}.preview{margin-top:14px}.previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}figure{margin:0;min-width:0}figcaption{font-size:.85rem;color:var(--muted);margin:5px 0}.previews img{width:100%;height:clamp(145px,32vw,360px);object-fit:contain;border-radius:11px;background:#0d100e}.preview h2{overflow-wrap:anywhere}input[type=checkbox]{accent-color:var(--accent);inline-size:19px;block-size:19px}footer{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}[hidden]{display:none!important}@media(max-width:710px){.grid{grid-template-columns:1fr}.toolbar{gap:6px}.tag{font-size:.72rem}}
+</style>
+</head>
+<body>
+<main>
+<header><b class="wordmark" lang="en" dir="ltr">MODEX</b><span class="tag">مجاني • الصور بتفضل على جهازك</span></header>
+<section class="hero"><p class="kicker">استوديو البورتريه / 02.0</p><h1>ريتاتش طبيعي، دفعة واحدة.</h1><p>اختار صورك، طبّق إعداد البورتريه، ونزّل النتيجة صورة صورة أو كلها في ملف ZIP.</p></section>
+<div class="grid">
+<section class="panel" aria-labelledby="queue-title">
+<h2 id="queue-title">١. دفعة الصور</h2>
+<div id="drop" class="drop"><input id="files" class="file-input" type="file" multiple accept="image/*,.heic,.heif"><label class="pick" for="files">+ اختار الصور</label><p><small>أو اسحبها هنا · خلي التطبيق مفتوح، والدفعات الكبيرة ممكن تحتاج تتقسم</small></p></div>
+<div class="toolbar"><button id="all" disabled>تحديد الكل</button><button id="none" disabled>إلغاء التحديد</button><button id="clear" disabled>مسح القائمة</button><small class="selected" id="count">٠ صورة</small></div>
+<ul id="queue"></ul>
+<progress id="progress" max="1" value="0" aria-label="تقدّم المعالجة" hidden></progress>
+<p id="status" role="status" aria-live="polite">ضيف صور عشان تبدأ.</p>
+</section>
+<aside class="panel" aria-labelledby="preset-title">
+<h2 id="preset-title">٢. إعدادات الريتاتش</h2>
+<small>الإعداد التلقائي بيستخدم نموذج على الجهاز لتحديد الوش والبشرة. عدّل الدرجات زي ما تحب.</small>
+<div class="sliders">
+<label><span class="labelrow"><span>مكياج خفيف للشفايف والخدود</span><output id="makeupVal"></output></span><input id="makeup" type="range" min="0" max="100" value="28"></label>
+<label><span class="labelrow"><span>تصحيح الحبوب الحمراء الصغيرة</span><output id="blemishVal"></output></span><input id="blemish" type="range" min="0" max="100" value="36"></label>
+<label><span class="labelrow"><span>تنعيم خفيف مع حفظ الملمس</span><output id="softVal"></output></span><input id="soft" type="range" min="0" max="100" value="30"></label>
+<label><span class="labelrow"><span>تقليل لمعان البشرة</span><output id="shineVal"></output></span><input id="shine" type="range" min="0" max="100" value="38"></label>
+<label><span class="labelrow"><span>إضاءة خفيفة للبشرة</span><output id="lightVal"></output></span><input id="light" type="range" min="0" max="100" value="22"></label>
+</div>
+<label class="output" for="format"><small>التصدير بالمقاس الأصلي فقط</small><select id="format"><option value="png">PNG بدون ضغط فاقد</option><option value="jpeg">JPG بحجم أقل (ضغط فاقد)</option></select></label>
+<div class="actions"><button id="preset" class="primary" disabled>إعداد Modex · طبّق</button><button id="custom" disabled>طبّق الإعدادات</button><button id="stop" hidden>إيقاف بعد الصورة الحالية</button><button id="zip" disabled>نزّل النتائج كلها ZIP</button></div>
+<details><summary>حفظ الإعدادات وملاحظات البورتريه</summary><p>احفظ درجات التأثير على الجهاز من زر «احفظ الإعدادات». تقدر تستورد وتعدّل نص البرومبت المرجعي هنا. التطبيق يطبّق درجات التأثير فوق؛ النص مش بيغيّر النتيجة تلقائيًا ومش بيترفع.</p><textarea id="notes" maxlength="8000" aria-label="ملاحظات البورتريه" placeholder="مثال: خفف لمعة الذراع وحافظ على ملمس البشرة"></textarea><div class="actions spaced"><input id="import-preset" type="file" accept=".json,application/json" hidden><button id="start-import" type="button">استورد إعداد Modex</button><button id="save" type="button">احفظ الإعدادات</button><button id="reset" type="button">استرجع الإعدادات الأصلية</button></div></details>
+</aside>
+</div>
+<section id="preview" class="panel preview" hidden aria-labelledby="preview-title"><h2 id="preview-title">مقارنة</h2><div class="previews"><figure><img id="before" alt="الصورة الأصلية"><figcaption>قبل</figcaption></figure><figure><img id="after" alt="الصورة بعد الريتاتش"><figcaption>بعد</figcaption></figure></div></section>
+<footer><small>الأصل زي ما هو. مفيش تصغير أو تكبير. التطبيق مش بيحفظ نتائجك بعد ما تقفل الصفحة، نزّلها قبل الخروج. PNG يحفظ البكسلات بعد التعديل من غير فقد ضغط، مش بيانات EXIF أو HDR. HEIC حسب دعم المتصفح. راجع النتيجة، خصوصًا مع إضاءة صعبة أو نقط مميزة في الوش.</small></footer>
+</main>
+<script type="module">
+
+import { FilesetResolver, FaceLandmarker, ImageSegmenter } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.32/vision_bundle.mjs';
+let engines;
+async function loadModels(){
+  return engines??=(async()=>{
+    const assets=await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.32/wasm');
+    const face=await FaceLandmarker.createFromOptions(assets,{baseOptions:{modelAssetPath:'https://huggingface.co/litert-community/MediaPipe-FaceLandmarker/resolve/cfb66f449dc5cb9f8dada3d52174d4cdae1c9ef1/face_landmarker.task',delegate:'CPU'},runningMode:'IMAGE',numFaces:4,minFaceDetectionConfidence:.65,minFacePresenceConfidence:.65});
+    const skin=await ImageSegmenter.createFromOptions(assets,{baseOptions:{modelAssetPath:'https://huggingface.co/litert-community/MediaPipe-ImageSegmenter-Selfie-Multiclass/resolve/c7b7e9e0f1e73c10a12114379077b5257e60c25c/selfie_multiclass_256x256.tflite',delegate:'CPU'},runningMode:'IMAGE',outputCategoryMask:true,outputConfidenceMasks:false});
+    return {face,skin};
+  })().catch(e=>{engines=undefined;throw e});
+}
+function analyze({face,skin},preview){
+  const meshes=face.detect(preview).faceLandmarks;
+  if(!meshes.length)throw new Error('face-not-found');
+  const out=skin.segment(preview), m=out.categoryMask;
+  if(!m){out.close();throw new Error('no-skin-mask')}
+  const mask={raw:new Uint8Array(m.getAsUint8Array()),width:m.width,height:m.height};out.close();return {meshes,mask};
+}
+
+const valid=(a,b)=>Number.isFinite(a)&&Number.isFinite(b);
+const clampPixel=(x,l=0,h=1)=>Math.min(h,Math.max(l,x));
+const ramp=(a,b,x)=>{const v=clampPixel((x-a)/(b-a));return v*v*(3-2*v)};
+const lum=(r,g,b)=>.213*r+.715*g+.072*b;
+const upperLip=[61,185,40,39,37,0,267,269,270,409,291,308,415,310,311,312,13,82,81,80,191,78];
+const lowerLip=[61,146,91,181,84,17,314,405,321,375,291,308,324,318,402,317,14,87,178,88,95,78];
+const eyeL=[33,246,161,160,159,158,157,173,133,155,154,153,145,144,163,7];
+const eyeR=[362,398,384,385,386,387,388,466,263,249,390,373,374,380,381,382];
+const browL=[70,63,105,66,107,55,65,52,53,46];
+const browR=[336,296,334,293,300,276,283,282,295,285];
+const outside=[10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109];
+function featureState(mesh,w,h){
+  const pts=mesh.map(p=>[p.x*w,p.y*h]);
+  if(!pts[234]||!pts[454]||!pts[10]||!pts[152])return null;
+  const fw=Math.hypot(pts[454][0]-pts[234][0],pts[454][1]-pts[234][1]),fh=Math.hypot(pts[152][0]-pts[10][0],pts[152][1]-pts[10][1]);
+  if(!valid(fw,fh)||fw<18||fh<18)return null;
+  const eyeRoll=Math.atan2(pts[263][1]-pts[33][1],pts[263][0]-pts[33][0]);
+  const polygon=list=>{const p=list.map(i=>pts[i]);return {p,minX:Math.min(...p.map(k=>k[0])),maxX:Math.max(...p.map(k=>k[0])),minY:Math.min(...p.map(k=>k[1])),maxY:Math.max(...p.map(k=>k[1]))}};
+  const ellipse=(i,dx,dy,rx,ry)=>{const ss=Math.sin(eyeRoll),cc=Math.cos(eyeRoll);return {x:pts[i][0]+((dx*cc-dy*ss)*fw),y:pts[i][1]+((dx*ss+dy*cc)*fw),rx:fw*rx,ry:fw*ry,c:cc,s:ss}};
+  return {outline:polygon(outside),lips:[polygon(upperLip),polygon(lowerLip)],protected:[eyeL,eyeR,browL,browR].map(polygon),cheeks:[ellipse(50,-.009,.025,.155,.082),ellipse(280,.009,.025,.155,.082)],under:[ellipse(145,0,.044,.092,.042),ellipse(374,0,.044,.092,.042)]};
+}
+function inside({p,minX,maxX,minY,maxY},x,y){
+  if(x<minX||x>maxX||y<minY||y>maxY)return false;
+  let odd=false;for(let i=0,j=p.length-1;i<p.length;j=i++){
+    const [a,b]=p[i],[c,d]=p[j];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)odd=!odd;
+  }return odd;
+}
+function eweight(e,x,y){const dx=x-e.x,dy=y-e.y;if(Math.abs(dx)>e.rx+e.ry||Math.abs(dy)>e.rx+e.ry)return 0;const u=(dx*e.c+dy*e.s)/e.rx,v=(-dx*e.s+dy*e.c)/e.ry;return (1-ramp(.02,1,u*u+v*v))**2;}
+function retoucher(result,sw,sh,w,h,controls,spots){
+  const {raw,width:mw,height:mh}=result.mask, face=result.meshes.map(m=>featureState(m,sw,sh)).filter(Boolean);
+  const {soft,shine,light,makeup,blemish}=Object.fromEntries(Object.entries(controls).map(([k,v])=>[k,v/100]));
+  const {pixels,luma,tone,red,spotW,spotH}=spots;
+  const marks=buildMarks();
+  function buildMarks(){
+    const marks=new Uint8Array(mw*mh*4);
+    for(let j=0;j<mh;j++)for(let i=0;i<mw;i++){
+      const a=j*mw+i,k=a*4,x=(i+.5)*sw/mw,y=(j+.5)*sh/mh,t=raw[a];let skin=0,body=0,make=0,lips=0;
+      const f=face.find(q=>inside(q.outline,x,y));
+      if(t===2&&!f)body=255;
+      if(f){
+        const lip=f.lips.some(p=>inside(p,x,y)),exclude=lip||f.protected.some(p=>inside(p,x,y));
+        if(lip)lips=255;
+        if(t===3&&!exclude){skin=255;make=Math.round(255*Math.max(...f.cheeks.map(e=>eweight(e,x,y))));}
+      }
+      marks[k]=skin;marks[k+1]=body;marks[k+2]=make;marks[k+3]=lips;
+    }
+    return marks;
+  }
+  const map=(size,m)=>Array.from({length:size},(_,i)=>{const v=clampPixel((i+.5)*m/size-.5,0,m-1),b=Math.floor(v);return [b,Math.min(m-1,b+1),v-b]});
+  const mx=map(w,mw), my=map(h,mh), sx=map(w,spotW), sy=map(h,spotH);
+  return (chunk,y0)=>{
+    const d=chunk.data;
+    for(let y=0;y<chunk.height;y++){
+      const [ya,yb,yf]=my[y0+y], rowA=ya*mw*4,rowB=yb*mw*4;
+      const [ta,tb,tf]=sy[y0+y], tA=ta*spotW,tB=tb*spotW;
+      const py=(y+y0+.5)*sh/h;
+      for(let x=0,i=y*w*4;x<w;x++,i+=4){
+        const [a,b,xf]=mx[x], p=rowA+4*a,q=rowA+4*b,u=rowB+4*a,v=rowB+4*b;
+        function blend(k){return ((marks[p+k]*(1-xf)+marks[q+k]*xf)*(1-yf)+(marks[u+k]*(1-xf)+marks[v+k]*xf)*yf)/255}
+        const f=ramp(.55,.95,blend(0)),body=ramp(.70,.98,blend(1)),lip=makeup*ramp(.62,.98,blend(3));
+        if(!(f||body||lip))continue;
+        const rr=d[i],gg=d[i+1],bb=d[i+2],yy=lum(rr,gg,bb),[sa,sb,sf]=sx[x],o=tA+sa,pp=tA+sb,oo=tB+sa,op=tB+sb;
+        const bil=(buf)=>(buf[o]*(1-sf)+buf[pp]*sf)*(1-tf)+(buf[oo]*(1-sf)+buf[op]*sf)*tf;
+        const base=bil(tone),delta=base-yy,transition=1-ramp(15,34,Math.abs(delta));
+        const bright=ramp(150,239,yy)*(.28+.72*ramp(1,19,-delta));
+        const broad=(soft*.36*clampPixel(delta,-14,14)+light*10*ramp(32,88,yy)*(1-ramp(126,219,yy)))*(f+body*.66)*transition;
+        const dull=shine*bright*(f+body*1.12)*(10+9*transition);
+        const cheeks=makeup*f*blend(2), px=(x+.5)*sw/w;
+        let under=0, correction=0;
+        if(f){
+          if(light)for(const fset of face)under=Math.max(under,...fset.under.map(e=>eweight(e,px,py)));
+          if(blemish){
+            const localRed=rr-gg, regionalRed=bil(red), relativeRed=localRed-regionalRed;
+            // Conservative isolated red spots only. The preview spot mask requires a compact region.
+            correction=blemish*f*bil(pixels)*ramp(7,24,relativeRed)*transition;
+          }
+        }
+        const adj=broad-dull+light*f*under*ramp(35,79,yy)*(1-ramp(142,208,yy))*15;
+        d[i]=rr+adj+cheeks*10+lip*6-correction*clampPixel(rr-gg-bil(red),0,21)*.72;
+        d[i+1]=gg+adj-cheeks*3-lip*10+correction*8;
+        d[i+2]=bb+adj+cheeks*2-lip*4+correction*3;
+      }
+    }
+  };
+}
+function sampleDetail(canvas){
+  const w=canvas.width,h=canvas.height,d=canvas.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;
+  const n=w*h,luma=new Float32Array(n),r=new Float32Array(n);
+  for(let i=0;i<n;i++){const p=i*4;luma[i]=lum(d[p],d[p+1],d[p+2]);r[i]=d[p]-d[p+1];}
+  const blur=(src,rad)=>{
+    const a=new Float32Array(n),b=new Float32Array(n),win=1+2*rad;
+    for(let y=0;y<h;y++){const row=y*w;let sum=0;for(let x=-rad;x<=rad;x++)sum+=src[row+clampPixel(x,0,w-1)];for(let x=0;x<w;x++){a[row+x]=sum/win;sum+=src[row+clampPixel(x+rad+1,0,w-1)]-src[row+clampPixel(x-rad,0,w-1)];}}
+    for(let x=0;x<w;x++){let sum=0;for(let y=-rad;y<=rad;y++)sum+=a[clampPixel(y,0,h-1)*w+x];for(let y=0;y<h;y++){b[y*w+x]=sum/win;sum+=a[clampPixel(y+rad+1,0,h-1)*w+x]-a[clampPixel(y-rad,0,h-1)*w+x];}}
+    return b;
+  };
+  const tone=blur(luma,2),red=blur(r,5),near=blur(r,1),candidate=new Float32Array(n),pixels=new Float32Array(n);
+  for(let i=0;i<n;i++)candidate[i]=ramp(7,16,near[i]-red[i])*ramp(31,70,luma[i])*(1-ramp(185,235,luma[i]));
+  const density=blur(candidate,5);
+  for(let i=0;i<n;i++)pixels[i]=candidate[i]*(1-ramp(.23,.46,density[i]));
+  return {pixels,luma,tone,red,spotW:w,spotH:h};
+}
+
+const $ = id => document.getElementById(id);
+const entries = []; let seq=0, busy=false, stop=false, active=null;
+const controls=['soft','shine','light','makeup','blemish']; const standard=[30,38,22,28,36];
+const number=n=>new Intl.NumberFormat('ar-EG').format(n);
+const say=s=>{$('status').textContent=s};
+const clamp=(x,l=0,h=1)=>Math.min(h,Math.max(l,x));
+function statusRow(x){
+  x.statusNode.textContent=x.error || (x.blob?'جاهزة للتنزيل':'في الانتظار');
+  x.dl.disabled=!x.blob||busy; x.view.disabled=!x.blob||busy; x.check.disabled=busy;
+}
+function sync(){
+  const count=entries.reduce((n,x)=>n+Number(x.check.checked),0);
+  $('count').textContent=`${number(count)} محددة / ${number(entries.length)}`;
+  for(const id of ['preset','custom']) $(id).disabled=busy||!count;
+  for(const id of ['all','none','clear']) $(id).disabled=busy||!entries.length;
+  $('zip').disabled=busy||!entries.some(x=>x.blob); $('files').disabled=busy;
+  $('stop').hidden=!busy; $('stop').disabled=stop;
+  controls.concat('format').forEach(id=>$(id).disabled=busy);
+  entries.forEach(statusRow);
+}
+function fileName(file,id){
+  const base=file.name.replace(/\.[^.]+$/,'').replace(/[\\/<>:"|?*\u0000-\u001f]/g,'_').slice(0,130).trim()||'portrait';
+  return `${String(id).padStart(3,'0')}-${base}-modex`;
+}
+function button(txt,fn){const b=document.createElement('button');b.type='button';b.textContent=txt;b.addEventListener('click',fn);return b;}
+function add(files){
+  if(busy)return; let skipped=0,added=0;
+  const group=document.createDocumentFragment();
+  for(const file of files){
+    if(!file.type.startsWith('image/')&&!/\.(heic|heif|avif|jpe?g|png|webp|gif|bmp|tiff?)$/i.test(file.name)){skipped++;continue;}
+    const id=++seq, li=document.createElement('li');li.className='item';
+    const check=document.createElement('input');check.type='checkbox';check.checked=true;check.setAttribute('aria-label',`تحديد ${file.name}`);check.addEventListener('change',sync);
+    const info=document.createElement('div'), name=document.createElement('bdi'), statusNode=document.createElement('small');name.className='name';name.textContent=file.name;info.append(name,statusNode);
+    const x={file,id,name:fileName(file,id),check,statusNode,blob:null,error:null};
+    x.view=button('معاينة',()=>compare(x,true));x.dl=button('تنزيل',()=>download(x.blob,x.name+x.ext));
+    const actions=document.createElement('div');actions.className='actions';actions.append(x.view,x.dl);li.append(check,info,actions);group.append(li);entries.push(x);added++;
+  }
+  $('queue').append(group); sync(); say(`اتضافت ${number(added)} صورة.${skipped?` اتخطّى ${number(skipped)} ملف مش صورة.`:''}`);
+}
+$('files').addEventListener('change',e=>{add(e.target.files);e.target.value=''});
+for(const event of ['dragenter','dragover','dragleave','drop']) $('drop').addEventListener(event,e=>{
+  e.preventDefault(); $('drop').classList.toggle('drag',!busy&&['dragenter','dragover'].includes(event)); if(event==='drop'&&!busy)add(e.dataTransfer.files);
+});
+$('all').onclick=()=>{entries.forEach(x=>x.check.checked=true);sync()};$('none').onclick=()=>{entries.forEach(x=>x.check.checked=false);sync()};
+let viewUrls=[];
+function resetPreview(){ $('preview').hidden=true; $('before').removeAttribute('src');$('after').removeAttribute('src');viewUrls.forEach(u=>URL.revokeObjectURL(u));viewUrls=[];active=null; }
+$('clear').onclick=()=>{entries.length=0;seq=0;$('queue').replaceChildren();$('progress').hidden=true;resetPreview();sync();say('القائمة اتمسحت. الصور الأصلية زي ما هي.')};
+function compare(x,scroll){
+  resetPreview(); if(!x||!x.blob)return;
+  viewUrls=[URL.createObjectURL(x.file),URL.createObjectURL(x.blob)];$('before').src=viewUrls[0];$('after').src=viewUrls[1];
+  $('preview-title').textContent=`قبل / بعد · ${x.file.name}`;$('preview').hidden=false;active=x;
+  if(scroll)$('preview').scrollIntoView({block:'nearest'});
+}
+function download(blob,name){if(!blob)return; const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+$('start-import').onclick=()=>$('import-preset').click();
+$('import-preset').onchange=async()=>{try{const file=$('import-preset').files[0];if(!file)return;if(file.size>32768)throw new Error();const x=JSON.parse(await file.text());if(x.version!==1||typeof x.notes!=='string'||x.notes.length>8000||!controls.every(id=>Number.isFinite(x.values?.[id])&&x.values[id]>=0&&x.values[id]<=100))throw new Error();$('notes').value=x.notes;controls.forEach(id=>$(id).value=x.values[id]);$('format').value=x.format==='jpeg'?'jpeg':'png';writeValues();$('save').click();}catch{say('الملف ده مش إعداد Modex صالح.')}finally{$('import-preset').value=''}};
+const values=()=>Object.fromEntries(controls.map(id=>[id,Number($(id).value)]));
+let savedVals=null;try{const saved=JSON.parse(localStorage.getItem('modex-v02')||'null');if(saved){$('notes').value=String(saved.notes||'').slice(0,8000);$('format').value=saved.format==='jpeg'?'jpeg':'png';savedVals=saved.values;}}catch{}
+if(savedVals)controls.forEach(id=>{if(Number.isFinite(savedVals[id]))$(id).value=savedVals[id]});
+$('save').onclick=()=>{try{const selected=values();localStorage.setItem('modex-v02',JSON.stringify({values:selected,notes:$('notes').value,format:$('format').value}));savedVals=selected;say('الإعدادات اتحفظت على الجهاز.')}catch{say('المتصفح منع حفظ الإعدادات.')}};
+$('reset').onclick=()=>{controls.forEach((id,i)=>$(id).value=standard[i]);$('format').value='png';writeValues();say('رجعت الإعدادات الأصلية. الحفظ اختياري.')};
+function writeValues(){controls.forEach(id=>$(id+'Val').textContent=`${number($(id).value)}٪`)}
+controls.forEach(id=>$(id).addEventListener('input',writeValues));writeValues();
+const tick=()=>new Promise(r=>setTimeout(r,0));
+const encode=(canvas,format)=>new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('encode')),format==='jpeg'?'image/jpeg':'image/png',0.97));
+function image(file){
+  return new Promise((resolve,reject)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);resolve(i)};i.onerror=()=>{URL.revokeObjectURL(u);reject(new Error('decode'))};i.src=u;});
+}
+async function processFile(file,settings,format,models){
+  const img=await image(file),w=img.naturalWidth,h=img.naturalHeight;
+  if(!w||!h)throw new Error('decode');
+  if(w*h>25_000_000||Math.max(w,h)>10000){img.src='';throw new Error('large');}
+  const canvas=document.createElement('canvas'),prev=document.createElement('canvas');
+  try{
+    const ratio=Math.min(1,760/Math.max(w,h)),sw=Math.max(1,Math.round(w*ratio)),sh=Math.max(1,Math.round(h*ratio));
+    prev.width=sw;prev.height=sh;const pc=prev.getContext('2d',{willReadFrequently:true,alpha:true,colorSpace:'display-p3'});if(!pc)throw new Error('canvas');
+    pc.imageSmoothingQuality='high';pc.drawImage(img,0,0,sw,sh);
+    const regions=analyze(models,prev), local=sampleDetail(prev), edit=retoucher(regions,sw,sh,w,h,settings,local);prev.width=1;prev.height=1;
+    canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d',{willReadFrequently:true,alpha:format!=='jpeg',colorSpace:'display-p3'});if(!ctx)throw new Error('canvas');
+    if(format==='jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);}ctx.drawImage(img,0,0);img.src='';
+    for(let y=0;y<h;y+=64){const d=ctx.getImageData(0,y,w,Math.min(64,h-y),{colorSpace:ctx.getContextAttributes?.().colorSpace||'srgb'});edit(d,y);ctx.putImageData(d,0,y);if(y%256===0)await tick()}
+    return await encode(canvas,format);
+  }finally{img.src='';canvas.width=1;canvas.height=1;prev.width=1;prev.height=1;}
+}
+async function run(preset){
+  if(busy)return;
+  const work=entries.filter(x=>x.check.checked);if(!work.length)return;
+  if(preset&&savedVals){controls.forEach(id=>{if(Number.isFinite(savedVals[id]))$(id).value=savedVals[id]});writeValues();}
+  const settings=values(), format=$('format').value;
+  busy=true;stop=false;sync();$('progress').hidden=false;$('progress').max=work.length;$('progress').value=0;
+  say('جاري تحميل موديلات البورتريه لأول مرة…');let models; try{models=await loadModels();}catch(e){console.warn(e);busy=false;stop=false;sync();$('progress').hidden=true;say('موديلات البورتريه محملتش. اتأكد من الإنترنت وجرب تاني.');return;}
+  let ok=0,bad=0,first;
+  for(let n=0;n<work.length&&!stop;n++){
+    const x=work[n];say(`جاري التعديل: ${number(n+1)} من ${number(work.length)}`);await tick();
+    try{x.blob=await processFile(x.file,settings,format,models);x.ext=format==='jpeg'?'.jpg':'.png';x.error=null;first??=x;ok++;}catch(e){x.blob=null;x.error=e.message==='large'?'الصورة فوق حد النسخة الحالية (٢٥ ميجابكسل). ما صغّرناهاش.':e.message==='face-not-found'?'معرفناش نحدد الوش بثقة. سيبنا الصورة زي ما هي.':'المتصفح مقدرش يقرأ أو يصدّر الصورة بالحجم الأصلي.';bad++;}
+    $('progress').value=n+1;statusRow(x);
+  }
+  const halted=stop;busy=false;stop=false;sync();
+  if(first)compare(first,false);else if(active&&!active.blob)resetPreview();
+  say(`${halted?'تم الإيقاف. ':''}${number(ok)} جاهزة للتنزيل${bad?` · ${number(bad)} ما اتعدلتش`:''}.`);
+}
+$('preset').onclick=()=>run(true);$('custom').onclick=()=>run(false);$('stop').onclick=()=>{stop=true;$('stop').disabled=true};
+const crcTable=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0});
+const utf8=new TextEncoder();const U16=(d,o,v)=>d.setUint16(o,v,true),U32=(d,o,v)=>d.setUint32(o,v,true);
+function makeHeader(n,fn){const h=new Uint8Array(n);fn(new DataView(h.buffer));return h}
+async function zip(results){
+  const max=0xffffffff;if(results.length>65534)throw new Error('large');
+  const parts=[],central=[];let offset=0,cs=0;
+  for(const x of results){
+    const name=utf8.encode(x.name+x.ext),size=x.blob.size;if(offset+size+name.length+30>=max)throw new Error('large');
+    let crc=0xffffffff;
+    const reader=x.blob.stream().getReader();
+    while(true){const {done,value}=await reader.read();if(done)break;for(const b of value)crc=crcTable[(crc^b)&255]^(crc>>>8);}
+    crc=(crc^0xffffffff)>>>0;
+    parts.push(makeHeader(30,d=>{U32(d,0,0x04034b50);U16(d,4,20);U16(d,6,0x0800);U16(d,12,33);U32(d,14,crc);U32(d,18,size);U32(d,22,size);U16(d,26,name.length)}),name,x.blob);
+    central.push(makeHeader(46,d=>{U32(d,0,0x02014b50);U16(d,4,20);U16(d,6,20);U16(d,8,0x0800);U16(d,14,33);U32(d,16,crc);U32(d,20,size);U32(d,24,size);U16(d,28,name.length);U32(d,42,offset)}),name);
+    offset+=30+name.length+size;cs+=46+name.length; if(stop)return null;
+  }
+  if(offset+cs+22>=max)throw new Error('large');
+  return new Blob([...parts,...central,makeHeader(22,d=>{U32(d,0,0x06054b50);U16(d,8,results.length);U16(d,10,results.length);U32(d,12,cs);U32(d,16,offset)})],{type:'application/zip'});
+}
+$('zip').onclick=async()=>{
+  if(busy)return;const results=entries.filter(x=>x.blob);if(!results.length)return;
+  busy=true;stop=false;sync();$('stop').textContent='إلغاء تجهيز ZIP';say('جاري تجهيز ملف ZIP…');
+  try{const blob=await zip(results);if(blob&&!stop){download(blob,'modex-portraits.zip');say(`ملف ZIP جاهز وفيه ${number(results.length)} صورة.`);}else say('اتلغى تجهيز ملف ZIP.');}
+  catch(e){say(e.message==='large'?'النتائج كبيرة على ملف ZIP واحد. نزّلها على دفعات.':'تعذر تنزيل ZIP. جرّب التنزيل الفردي أو دفعة أصغر.');}
+  finally{busy=false;stop=false;$('stop').textContent='إيقاف بعد الصورة الحالية';sync();}
+};
+sync();
+</script>
+</body>
+</html>
