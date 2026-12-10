@@ -14,7 +14,7 @@
 <body>
 <main>
 <header><b class="wordmark" lang="en" dir="ltr">MODEX</b><span class="tag">مجاني • الصور بتفضل على جهازك</span></header>
-<section class="hero"><p class="kicker">استوديو البورتريه / 02.1</p><h1>ريتاتش طبيعي، دفعة واحدة.</h1><p>جرّب الإعداد على صورة واحدة وقارن قبل وبعد جنب بعض. لما تعجبك النتيجة، طبّق نفس الدرجات على الصور المحددة.</p></section>
+<section class="hero"><p class="kicker">استوديو البورتريه / 02.2</p><h1>ريتاتش طبيعي، دفعة واحدة.</h1><p>جرّب الإعداد على صورة واحدة وقارن قبل وبعد جنب بعض. لما تعجبك النتيجة، طبّق نفس الدرجات على الصور المحددة.</p></section>
 <div class="grid">
 <section class="panel" aria-labelledby="queue-title">
 <h2 id="queue-title">١. دفعة الصور</h2>
@@ -25,7 +25,7 @@
 <p id="status" role="status" aria-live="polite">ضيف صور عشان تبدأ.</p>
 </section>
 <aside class="panel" aria-labelledby="preset-title">
-<h2 id="preset-title">٢. إعدادات الريتاتش</h2>
+<h2 id="preset-title">٢. إعدادات الريتاتش</h2><div id="model-box" hidden><progress id="model-progress" max="2" value="0" aria-label="تحميل ملفات البورتريه"></progress><p id="model-status" role="status" aria-live="polite"></p></div>
 <small>الإعداد التلقائي بيستخدم نموذج على الجهاز لتحديد الوش والبشرة. عدّل الدرجات زي ما تحب.</small>
 <div class="sliders">
 <label><span class="labelrow"><span>مكياج خفيف للشفايف والخدود</span><output id="makeupVal"></output></span><input id="makeup" type="range" min="0" max="100" value="28"></label>
@@ -45,14 +45,45 @@
 <script type="module">
 
 import { FilesetResolver, FaceLandmarker, ImageSegmenter } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.32/vision_bundle.mjs';
-let engines;
+const modelURLs=[
+  'https://huggingface.co/litert-community/MediaPipe-FaceLandmarker/resolve/cfb66f449dc5cb9f8dada3d52174d4cdae1c9ef1/face_landmarker.task',
+  'https://huggingface.co/litert-community/MediaPipe-ImageSegmenter-Selfie-Multiclass/resolve/c7b7e9e0f1e73c10a12114379077b5257e60c25c/selfie_multiclass_256x256.tflite'
+];
+const modelSizes=[3758596,16371837];let engines,modelsReady=false;
+function modelStatus(label,value){
+  document.getElementById('model-box').hidden=false;
+  document.getElementById('model-status').textContent=label;
+  const bar=document.getElementById('model-progress');
+  if(value==null)bar.removeAttribute('value');else bar.value=value;
+}
 async function loadModels(){
   return engines??=(async()=>{
+    const cache=await (globalThis.caches?.open('modex-portrait-models-v1')??Promise.resolve(null)).catch(()=>null);
+    const counts=[0,0], isNew=[false,false];
+    modelStatus('جاري التحقق من ملفات الذكاء الاصطناعي على جهازك…',null);
+    const downloads=await Promise.all(modelURLs.map(async(url,i)=>{
+      const local=await cache?.match(url).catch(()=>null);
+      if(local){const data=await local.arrayBuffer();if(data.byteLength===modelSizes[i]){counts[i]=1;return new Uint8Array(data);}}
+      isNew[i]=true;
+      const response=await fetch(url);if(!response.ok)throw new Error('model-download');
+      const copy=cache?response.clone():null;
+      const reader=response.body?.getReader();let data;
+      if(reader){
+        data=new Uint8Array(modelSizes[i]);let n=0,previous=-1;
+        while(true){const {value,done}=await reader.read();if(done)break;if(n+value.length>data.length)throw new Error('model-size');data.set(value,n);n+=value.length;counts[i]=n/data.length;
+          const pct=Math.floor(100*(counts[0]*modelSizes[0]+counts[1]*modelSizes[1])/(modelSizes[0]+modelSizes[1]));
+          if(pct!==previous){previous=pct;modelStatus(`تحميل موديلات البورتريه لأول مرة: ${pct}٪. التطبيق ما بيرفعش صورك.`,counts[0]+counts[1]);}
+        }
+        if(n!==data.length)throw new Error('model-size');
+      }else{data=new Uint8Array(await response.arrayBuffer());if(data.length!==modelSizes[i])throw new Error('model-size');}
+      counts[i]=1;if(copy)await cache.put(url,copy).catch(()=>{});return data;
+    }));
+    modelStatus(isNew.some(Boolean)?'التحميل خلص. جاري تشغيل المحرّك على جهازك…':'ملفات البورتريه من ذاكرة الجهاز. جاري تشغيل المحرّك…',null);
     const assets=await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.32/wasm');
-    const face=await FaceLandmarker.createFromOptions(assets,{baseOptions:{modelAssetPath:'https://huggingface.co/litert-community/MediaPipe-FaceLandmarker/resolve/cfb66f449dc5cb9f8dada3d52174d4cdae1c9ef1/face_landmarker.task',delegate:'CPU'},runningMode:'IMAGE',numFaces:4,minFaceDetectionConfidence:.65,minFacePresenceConfidence:.65});
-    const skin=await ImageSegmenter.createFromOptions(assets,{baseOptions:{modelAssetPath:'https://huggingface.co/litert-community/MediaPipe-ImageSegmenter-Selfie-Multiclass/resolve/c7b7e9e0f1e73c10a12114379077b5257e60c25c/selfie_multiclass_256x256.tflite',delegate:'CPU'},runningMode:'IMAGE',outputCategoryMask:true,outputConfidenceMasks:false});
-    return {face,skin};
-  })().catch(e=>{engines=undefined;throw e});
+    const face=await FaceLandmarker.createFromOptions(assets,{baseOptions:{modelAssetBuffer:downloads[0],delegate:'CPU'},runningMode:'IMAGE',numFaces:4,minFaceDetectionConfidence:.65,minFacePresenceConfidence:.65});
+    const skin=await ImageSegmenter.createFromOptions(assets,{baseOptions:{modelAssetBuffer:downloads[1],delegate:'CPU'},runningMode:'IMAGE',outputCategoryMask:true,outputConfidenceMasks:false});
+    modelsReady=true;modelStatus('محرّك البورتريه جاهز.',2);return {face,skin};
+  })().catch(e=>{engines=undefined;modelStatus('موديلات البورتريه محملتش. راجع الإنترنت وجرب تاني.',0);throw e});
 }
 function analyze({face,skin},preview){
   const meshes=face.detect(preview).faceLandmarks;
@@ -201,7 +232,7 @@ function add(files){
     x.view=button('عاين',()=>choosePreview(x,true));x.dl=button('تنزيل',()=>download(x.blob,x.name+x.ext));
     const actions=document.createElement('div');actions.className='actions';actions.append(x.view,x.dl);li.append(check,info,actions);group.append(li);entries.push(x);added++;
   }
-  $('queue').append(group);sync(); say(`اتضافت ${number(added)} صورة.${skipped?` اتخطّى ${number(skipped)} ملف مش صورة.`:''}`);
+  $('queue').append(group);sync();if(added&&!modelsReady)loadModels().catch(()=>{}); say(`اتضافت ${number(added)} صورة.${skipped?` اتخطّى ${number(skipped)} ملف مش صورة.`:''}`);
 }
 $('files').addEventListener('change',e=>{add(e.target.files);e.target.value=''});
 for(const event of ['dragenter','dragover','dragleave','drop']) $('drop').addEventListener(event,e=>{
@@ -257,6 +288,7 @@ const encode=(canvas,format)=>new Promise((resolve,reject)=>canvas.toBlob(b=>b?r
 function image(file){
   return new Promise((resolve,reject)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);resolve(i)};i.onerror=()=>{URL.revokeObjectURL(u);reject(new Error('decode'))};i.src=u;});
 }
+let lastPhotoAnalysis=null;
 async function processFile(file,settings,format,models,previewCap=0){
   const img=await image(file),ow=img.naturalWidth,oh=img.naturalHeight,scale=previewCap?Math.min(1,previewCap/Math.max(ow,oh)):1,w=Math.round(ow*scale),h=Math.round(oh*scale);
   if(!w||!h)throw new Error('decode');
@@ -266,7 +298,10 @@ async function processFile(file,settings,format,models,previewCap=0){
     const ratio=Math.min(1,760/Math.max(w,h)),sw=Math.max(1,Math.round(w*ratio)),sh=Math.max(1,Math.round(h*ratio));
     prev.width=sw;prev.height=sh;const pc=prev.getContext('2d',{willReadFrequently:true,alpha:true,colorSpace:'display-p3'});if(!pc)throw new Error('canvas');
     pc.imageSmoothingQuality='high';pc.drawImage(img,0,0,sw,sh);
-    const regions=analyze(models,prev), local=sampleDetail(prev), edit=retoucher(regions,sw,sh,w,h,settings,local);prev.width=1;prev.height=1;
+    const reuse=lastPhotoAnalysis?.file===file&&lastPhotoAnalysis.sw===sw&&lastPhotoAnalysis.sh===sh;
+    const regions=reuse?lastPhotoAnalysis.regions:analyze(models,prev),local=reuse?lastPhotoAnalysis.local:sampleDetail(prev);
+    if(previewCap&&!reuse)lastPhotoAnalysis={file,sw,sh,regions,local};
+    const edit=retoucher(regions,sw,sh,w,h,settings,local);prev.width=1;prev.height=1;
     canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d',{willReadFrequently:true,alpha:format!=='jpeg',colorSpace:'display-p3'});if(!ctx)throw new Error('canvas');
     if(format==='jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);}ctx.drawImage(img,0,0,w,h);img.src='';
     for(let y=0;y<h;y+=64){const d=ctx.getImageData(0,y,w,Math.min(64,h-y),{colorSpace:ctx.getContextAttributes?.().colorSpace||'srgb'});edit(d,y);ctx.putImageData(d,0,y);if(y%256===0)await tick()}
@@ -279,7 +314,7 @@ async function run(preset){
   if(preset&&savedVals){controls.forEach(id=>{if(Number.isFinite(savedVals[id]))$(id).value=savedVals[id]});writeValues();}
   const settings=values(), format=$('format').value;
   busy=true;stop=false;reviewId++;pendingReview=false;clearTimeout(reviewTimer);while(reviewing)await tick();sync();$('progress').hidden=false;$('progress').max=work.length;$('progress').value=0;
-  say('جاري تحميل موديلات البورتريه لأول مرة…');let models; try{models=await loadModels();}catch(e){console.warn(e);busy=false;stop=false;sync();$('progress').hidden=true;say('موديلات البورتريه محملتش. اتأكد من الإنترنت وجرب تاني.');return;}
+  say(modelsReady?'جاري تجهيز الدفعة…':'جاري تجهيز المحرّك. شوف حالة التحميل تحت إعدادات الريتاتش.');let models; try{models=await loadModels();}catch(e){console.warn(e);busy=false;stop=false;sync();$('progress').hidden=true;say('موديلات البورتريه محملتش. اتأكد من الإنترنت وجرب تاني.');return;}
   let ok=0,bad=0,first;
   for(let n=0;n<work.length&&!stop;n++){
     const x=work[n];say(`جاري التعديل: ${number(n+1)} من ${number(work.length)}`);await tick();
